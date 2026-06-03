@@ -475,21 +475,21 @@ const RATINGS = {
 /* ===== Manufacturing & supply-chain from production-readiness document ===== */
 const MFG = {
   dumkerote:  {line:"❌ Not suited",        batch:"✅ Yes", pack:"Standard laminate, preferably tray-supported", transit:"High",     note:"Traditional product; breakage risk during handling and transport."},
-  wine:       {line:"⚠️ Possible",          batch:"✅ Yes", pack:"Moisture-barrier laminate",                     transit:"Medium",   note:"Can be industrialized but may require dough optimization."},
+  wine:       {line:"⚠️ Possible",          batch:"✅ Yes", pack:"Moisture-barrier laminate",                     transit:"Medium",   note:"Maintaining uniform size and cracking."},
   osmania:    {line:"✅ Yes",               batch:"✅ Yes", pack:"Standard biscuit laminate",                     transit:"Low",      note:"Highly scalable and distribution-friendly."},
   rosemilk:   {line:"✅ Yes",               batch:"✅ Yes", pack:"Aroma-barrier laminate",                        transit:"Medium",   note:"Good scalability; flavour retention is the primary challenge."},
   nankhatai:  {line:"⚠️ Semi-automatic",    batch:"✅ Yes", pack:"Tray + laminate",                               transit:"High",     note:"Fragile, crumbly texture increases transit losses."},
   shrewsbury: {line:"⚠️ Semi-automatic",    batch:"✅ Yes", pack:"Rigid tray / carton strongly recommended",      transit:"High",     note:"Premium positioning possible, but packaging cost is high."},
   shortbread: {line:"✅ Yes",               batch:"✅ Yes", pack:"Tray + laminate preferred",                     transit:"Medium",   note:"Easier to automate than Shrewsbury."},
-  omasticks:  {line:"✅ Yes",               batch:"❌ No",  pack:"Moisture-proof laminate; ideally tray-supported", transit:"High",   note:"Manufacturing should not be hard, but stick breakage during transit is a concern."},
+  omasticks:  {line:"✅ Yes",               batch:"❌ No",  pack:"Moisture-proof laminate; ideally tray-supported", transit:"High",   note:"Stick breakage during transit is a concern."},
   lemon:      {line:"⚠️ Industrial cake line", batch:"✅ Yes", pack:"Individual flow wrap, aroma barrier",         transit:"Medium",   note:"Strong regional differentiation; flavour retention important."},
   rasmalai:   {line:"❌ Not suited",        batch:"✅ Yes", pack:"High-barrier premium cake packaging",            transit:"High",     note:"Moisture and texture stability are major challenges."},
   mawa:       {line:"⚠️ Possible",          batch:"✅ Yes", pack:"Moisture and fat-barrier packaging",            transit:"Medium",   note:"Oil migration and crumbling require attention."},
   apple:      {line:"⚠️ Possible",          batch:"✅ Yes", pack:"Standard cake flow wrap",                       transit:"Medium",   note:"Shape consistency and mould design may need work."},
-  babyrusk:   {line:"✅ Yes",               batch:"❌ No",  pack:"Regular plastic or carton packaging",           transit:"Very Low", note:"Excellent shelf life, transportability, and scalability."},
+  babyrusk:   {line:"✅ Yes",               batch:"❌ No",  pack:"Regular plastic or carton packaging",           transit:"Very Low", note:"Excellent shelf life, transportability, and scalability. Spillage issues due to crumbling may cause a problem."},
   saunfrusk:  {line:"✅ Yes",               batch:"❌ No",  pack:"Regular plastic or carton packaging",           transit:"Very Low", note:"Same advantages as Baby Rusk with flavour differentiation."},
-  masalarusk: {line:"⚠️ Mostly line",       batch:"✅ Yes", pack:"Regular plastic or carton packaging",           transit:"Low",      note:"Seasoning distribution may require some manual intervention."},
-  garlicrusk: {line:"⚠️ Mostly line",       batch:"✅ Yes", pack:"Laminate packaging",                            transit:"Low",      note:"Strong shelf life; aroma containment is important."}
+  masalarusk: {line:"⚠️ Mostly line",       batch:"✅ Yes", pack:"Regular plastic or carton packaging",           transit:"Low",      note:"Seasoning distribution may require some fine-tuning."},
+  garlicrusk: {line:"⚠️ Mostly line",       batch:"✅ Yes", pack:"Laminate packaging",                            transit:"Low",      note:"Lesser shelf life compared to current rusk products; aroma containment is important."}
 };
 
 /* ===== Persistent photo store =====
@@ -621,8 +621,7 @@ function buildMetrics(id){
     </div>`;
   }
   if(m){
-    const manual = !m.line.startsWith("✅");
-    const note = m.note + (manual ? " Manual intervention (semi-automatic or manual) may be needed." : "");
+    const note = m.note;
     html += `<div class="mcard">
       <div class="mhead">Manufacturing &amp; Supply Chain <span class="src">Production-readiness scan</span></div>
       <div class="mfg-rows">
